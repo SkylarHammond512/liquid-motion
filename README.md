@@ -4,6 +4,8 @@ A guided exercise timer for the browser. Pick a routine and press **Start**. It 
 
 **[Try it here](https://skylarhammond512.github.io/liquid-motion/)**. There's nothing to install and no account. It opens with made-up sample routines.
 
+<img src="docs/screenshot.png" width="720" alt="Two phone-sized screens. The first counts down to a hamstring stretch with a drawing of it. The second lists 10-minute stretch routines to choose from.">
+
 ![Twelve of the drawings in the app, from a goblet squat to a band lat pulldown. The working muscle is red and the equipment is blue.](docs/moves.svg)
 
 _Twelve of the 200 moves. Red shows where you should feel it, and blue is the equipment._
