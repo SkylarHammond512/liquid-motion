@@ -1,0 +1,16 @@
+{
+  "name": "liquid-motion",
+  "version": "1.0.0",
+  "description": "A guided exercise timer for the browser, with a searchable library of 200 moves",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node tools/serve.js",
+    "test": "node --test",
+    "build": "node tools/build.js"
+  }
+}

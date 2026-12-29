@@ -1,0 +1,42 @@
+{
+  "people": [
+    {
+      "id": "alex",
+      "name": "Alex",
+      "note": "Sample routines, not medical advice. Stop if something hurts.",
+      "routines": [
+        {
+          "id": "morning",
+          "name": "Morning stretch",
+          "when": "Every day",
+          "moves": ["shoulder-rolls", "side-bend", "cat-cow", "childs-pose", "standing-quad", "toe-touch"]
+        },
+        {
+          "id": "dumbbells",
+          "name": "Dumbbells",
+          "when": "Tuesday, Thursday and Saturday",
+          "moves": ["goblet-squat", "bent-over-row", "floor-press", "reverse-lunge", "lateral-raise", "hammer-curl"]
+        }
+      ]
+    },
+    {
+      "id": "sam",
+      "name": "Sam",
+      "note": "Sample routines, not medical advice. Stop if something hurts.",
+      "routines": [
+        {
+          "id": "desk",
+          "name": "Desk break",
+          "when": "Weekday afternoons",
+          "moves": ["neck-turn", "chin-tuck", "seated-cat-cow", "prayer", "doorway-chest"]
+        },
+        {
+          "id": "bands",
+          "name": "Bands",
+          "when": "Monday and Friday",
+          "moves": ["band-squat", "band-row", "band-overhead-press", "band-pull-apart", "band-side-walk"]
+        }
+      ]
+    }
+  ]
+}

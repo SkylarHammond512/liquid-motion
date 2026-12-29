@@ -1,0 +1,107 @@
+// People, routines and exercises, saved in this browser with localStorage. Nothing is sent anywhere.
+
+import { cleanExercise } from './plan.js';
+
+const DATA_KEY = 'liquid-motion-data-v1';
+
+// Fields a routine keeps its own copy of, so editing a routine never changes the library.
+const COPIED = 'name feel cues sets secs rest reps weight sides bySide switch unit per labels say'.split(' ');
+
+export const exerciseId = (person, routine, moveId) => [person, routine, moveId].join('/');
+
+function fromLibrary(move, person, routine, order) {
+  const exercise = {
+    id: exerciseId(person, routine, move.id),
+    person,
+    routine,
+    move: move.id,
+    pic: move.pic || move.id,
+    order,
+    on: true,
+  };
+  for (const field of COPIED) if (move[field] != null) exercise[field] = move[field];
+  return exercise;
+}
+
+// data/starter.json lists library ids. This turns them into full routines.
+export function buildStarter(starter, moves) {
+  const byId = new Map(moves.map((move) => [move.id, move]));
+  const people = [];
+  const exercises = {};
+  for (const { routines, ...person } of starter.people) {
+    people.push({ ...person, routines: routines.map(({ moves: _, ...routine }) => routine) });
+    for (const routine of routines)
+      routine.moves.forEach((id, i) => {
+        const move = byId.get(id);
+        if (!move) throw new Error(`starter.json: there is no move called "${id}"`);
+        const exercise = fromLibrary(move, person.id, routine.id, (i + 1) * 10);
+        exercises[exercise.id] = exercise;
+      });
+  }
+  return { people, exercises };
+}
+
+export class Store {
+  #data;
+  #starter;
+  #storage;
+  #onChange;
+
+  constructor({ starter, moves, storage, onChange }) {
+    this.#starter = () => buildStarter(starter, moves);
+    this.#storage = storage;
+    this.#onChange = onChange;
+    this.reload();
+  }
+
+  reload() {
+    let saved;
+    try {
+      saved = JSON.parse(this.#storage.getItem(DATA_KEY));
+    } catch {}
+    this.#data = Array.isArray(saved?.people) && saved.exercises ? saved : this.#starter();
+  }
+
+  get people() {
+    return this.#data.people;
+  }
+  routine(person, routine) {
+    return Object.values(this.#data.exercises)
+      .filter((exercise) => exercise.person === person && exercise.routine === routine)
+      .map(cleanExercise)
+      .sort((a, b) => a.order - b.order);
+  }
+  get(id) {
+    return this.#data.exercises[id];
+  }
+
+  // The methods below return '' when saved, or a message to show.
+  add(move, person, routine) {
+    const last = this.routine(person, routine).at(-1)?.order || 0;
+    return this.put(fromLibrary(move, person, routine, last + 10));
+  }
+  put(exercise) {
+    return this.#save({ ...this.#data, exercises: { ...this.#data.exercises, [exercise.id]: exercise } });
+  }
+  update(id, changes) {
+    return this.put({ ...this.get(id), ...changes });
+  }
+  remove(id) {
+    const { [id]: _, ...exercises } = this.#data.exercises;
+    return this.#save({ ...this.#data, exercises });
+  }
+  resetToSamples() {
+    return this.#save(this.#starter());
+  }
+
+  #save(data) {
+    try {
+      this.#storage.setItem(DATA_KEY, JSON.stringify(data));
+    } catch {
+      return 'Your browser didn’t save that. It may be full, or blocking saved data for this page.';
+    }
+    this.#data = data;
+    this.#onChange?.();
+    return '';
+  }
+}
