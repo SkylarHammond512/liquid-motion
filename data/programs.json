@@ -1,0 +1,181 @@
+[
+  {
+    "group": "Time of day",
+    "programs": [
+      {
+        "id": "wake-up",
+        "name": "Wake up",
+        "goal": "Loosen up all over, standing.",
+        "moves": [
+          "shoulder-rolls",
+          "side-bend",
+          "upper-back-reach",
+          "counter-lat",
+          "hip-circles",
+          "knee-hug",
+          "toe-scoops"
+        ]
+      },
+      {
+        "id": "before-getting-up",
+        "name": "Before you get up",
+        "goal": "Ease into the day without leaving the bed.",
+        "moves": ["pelvic-tilt", "knee-rocks", "knees-to-chest", "lying-twist", "side-lying-quad"]
+      },
+      {
+        "id": "wind-down",
+        "name": "Wind down",
+        "goal": "Slow, easy holds before sleep.",
+        "moves": [
+          "chin-to-chest",
+          "seated-toe-reach",
+          "butterfly",
+          "lying-figure-4",
+          "knee-rocks",
+          "happy-baby",
+          "knees-to-chest"
+        ]
+      },
+      {
+        "id": "desk-break",
+        "name": "Desk break",
+        "goal": "Undo a long sit without leaving your chair.",
+        "moves": ["neck-tilts", "chin-tuck", "seated-cat-cow", "seated-twist", "seated-figure-4", "prayer"]
+      },
+      {
+        "id": "typing-and-gaming",
+        "name": "Typing and gaming",
+        "goal": "Hands and wrists first, then neck and shoulders.",
+        "moves": [
+          "finger-fan",
+          "wrist-circles",
+          "wrist-finger",
+          "prayer",
+          "neck-turn",
+          "shoulder-rolls",
+          "counter-wrist",
+          "doorway-chest"
+        ]
+      }
+    ]
+  },
+  {
+    "group": "Where you feel tight",
+    "programs": [
+      {
+        "id": "neck-and-shoulders",
+        "name": "Neck and shoulders",
+        "goal": "Let go of tension at the top of your back.",
+        "moves": ["neck-turn", "neck-tilts", "nose-to-armpit", "shoulder-rolls", "cross-body", "eagle-arms"]
+      },
+      {
+        "id": "upper-back",
+        "name": "Upper back",
+        "goal": "Loosen the space between your shoulder blades.",
+        "moves": ["seated-cat-cow", "counter-lat", "childs-pose", "thread-needle", "open-book"]
+      },
+      {
+        "id": "lower-back",
+        "name": "Lower back",
+        "goal": "Gentle moves lying down, with no bending backward.",
+        "moves": ["pelvic-tilt", "knee-rocks", "knee-to-chest", "lying-figure-4", "knees-to-chest"]
+      },
+      {
+        "id": "hips-floor",
+        "name": "Hips, on the floor",
+        "goal": "The deeper version, front, back and inside.",
+        "moves": ["hip-circles", "deep-squat", "kneeling-hip-flexor", "frog", "pigeon", "happy-baby"]
+      },
+      {
+        "id": "hips-standing",
+        "name": "Hips, standing",
+        "goal": "The same area without getting down on the floor.",
+        "moves": ["hip-circles", "standing-figure-4", "hip-flexor-lunge", "side-lunge-stretch", "deep-squat"]
+      },
+      {
+        "id": "feet-and-ankles",
+        "name": "Feet and ankles",
+        "goal": "For the end of a day on your feet.",
+        "moves": ["calf", "standing-shin", "toe-pull", "ankle-circles", "sit-on-heels"]
+      }
+    ]
+  },
+  {
+    "group": "Something to work toward",
+    "programs": [
+      {
+        "id": "better-posture",
+        "name": "Stand taller",
+        "goal": "Open your chest and wake up your upper back.",
+        "moves": [
+          "chin-tuck",
+          "chest-opener",
+          "chair-back-bend",
+          "wall-angels",
+          "doorway-chest",
+          "counter-lat",
+          "hands-behind",
+          "upper-back-reach"
+        ]
+      },
+      {
+        "id": "touch-your-toes",
+        "name": "Touch your toes",
+        "goal": "Hamstrings and calves, then the reach.",
+        "moves": ["toe-scoops", "step-hamstring", "calf", "toe-touch", "down-dog", "seated-toe-reach"]
+      },
+      {
+        "id": "toward-the-splits",
+        "name": "Toward the splits",
+        "goal": "Front of the hips, hamstrings and inner thighs.",
+        "moves": ["leg-swings", "kneeling-hip-flexor", "one-leg-reach", "straddle", "butterfly"]
+      }
+    ]
+  },
+  {
+    "group": "Around a workout",
+    "programs": [
+      {
+        "id": "before-a-walk-or-run",
+        "name": "Before a walk or run",
+        "goal": "Moving stretches to warm up your legs.",
+        "moves": ["ankle-rock", "hip-circles", "knee-hug", "leg-swings", "toe-scoops"]
+      },
+      {
+        "id": "after-a-walk-or-run",
+        "name": "After a walk or run",
+        "goal": "Calves, thighs and outer hips, all standing.",
+        "moves": ["calf", "bent-knee-calf", "standing-quad", "standing-it-band"]
+      },
+      {
+        "id": "after-leg-day",
+        "name": "After leg day",
+        "goal": "The big leg muscles, one at a time.",
+        "moves": ["standing-quad", "standing-figure-4", "calf", "toe-touch", "butterfly"]
+      },
+      {
+        "id": "after-upper-body-day",
+        "name": "After upper body day",
+        "goal": "Chest, shoulders, arms and sides of the back.",
+        "moves": ["doorway-chest", "biceps-wall", "cross-body", "overhead-triceps", "counter-lat", "prayer"]
+      }
+    ]
+  },
+  {
+    "group": "Whole body",
+    "programs": [
+      {
+        "id": "whole-body-standing",
+        "name": "Whole body, standing",
+        "goal": "Top to bottom with no floor needed.",
+        "moves": ["shoulder-rolls", "doorway-chest", "side-bend", "standing-quad", "toe-touch", "calf"]
+      },
+      {
+        "id": "whole-body-floor",
+        "name": "Whole body, on the floor",
+        "goal": "Five big stretches, all done on the floor.",
+        "moves": ["cat-cow", "childs-pose", "down-dog", "worlds-greatest", "pigeon"]
+      }
+    ]
+  }
+]

@@ -7,6 +7,7 @@ const DATA_KEY = 'liquid-motion-data-v1';
 // Fields a routine keeps its own copy of, so editing a routine never changes the library.
 const COPIED = 'name feel cues sets secs rest reps weight sides bySide switch unit per labels say'.split(' ');
 
+export const programRoutineId = (program) => 'program-' + program.id;
 export const exerciseId = (person, routine, moveId) => [person, routine, moveId].join('/');
 
 function fromLibrary(move, person, routine, order) {
@@ -44,11 +45,13 @@ export function buildStarter(starter, moves) {
 export class Store {
   #data;
   #starter;
+  #moves;
   #storage;
   #onChange;
 
   constructor({ starter, moves, storage, onChange }) {
     this.#starter = () => buildStarter(starter, moves);
+    this.#moves = new Map(moves.map((move) => [move.id, move]));
     this.#storage = storage;
     this.#onChange = onChange;
     this.reload();
@@ -89,6 +92,33 @@ export class Store {
   remove(id) {
     const { [id]: _, ...exercises } = this.#data.exercises;
     return this.#save({ ...this.#data, exercises });
+  }
+
+  // "program" is one entry from data/programs.json.
+  addProgram(program, person) {
+    const routine = { id: programRoutineId(program), name: program.name, when: program.goal, program: program.id };
+    const exercises = { ...this.#data.exercises };
+    program.moves.forEach((id, i) => {
+      const exercise = fromLibrary(this.#moves.get(id), person, routine.id, (i + 1) * 10);
+      exercises[exercise.id] = exercise;
+    });
+    const people = this.people.map((p) => (p.id === person ? { ...p, routines: [...p.routines, routine] } : p));
+    return this.#save({ people, exercises });
+  }
+  removeRoutine(person, routine) {
+    const kept = Object.entries(this.#data.exercises).filter(([, e]) => e.person !== person || e.routine !== routine);
+    const people = this.people.map((p) =>
+      p.id === person ? { ...p, routines: p.routines.filter((r) => r.id !== routine) } : p,
+    );
+    return this.#save({ people, exercises: Object.fromEntries(kept) });
+  }
+
+  // For Undo: keep what copy() returns, and hand it back to restore().
+  copy() {
+    return this.#data;
+  }
+  restore(data) {
+    return this.#save(data);
   }
   resetToSamples() {
     return this.#save(this.#starter());

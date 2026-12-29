@@ -8,6 +8,8 @@ import { drawInto, loadDrawings, smallDrawing } from './drawings.js';
 import { Store } from './store.js';
 import { setUpEditDialog } from './edit-dialog.js';
 import { setUpLibrary } from './library-dialog.js';
+import { setUpPrograms } from './programs-dialog.js';
+import { showToast } from './toast.js';
 
 const PLACE_KEY = 'liquid-motion-place-v1'; // where you were, and your settings
 
@@ -26,7 +28,7 @@ try {
 
 // ---- what is on screen
 
-let store, library, openEditDialog;
+let store, library, programs, openEditDialog;
 let personId = '';
 let routineId = '';
 let waitForMe = {}; // person id -> true. Each person has their own setting.
@@ -175,7 +177,11 @@ function showRoutine() {
     }),
   );
   byId('routine').replaceChildren(...exercises().map(routineRow));
-  byId('note').textContent = [routine()?.when, person()?.note].filter(Boolean).join('. ');
+  byId('note').textContent = [routine()?.when, person()?.note]
+    .filter(Boolean)
+    .map((text) => text.replace(/\.$/, '') + '.')
+    .join(' ');
+  byId('remove-routine').hidden = !routine()?.program;
 }
 
 function routineRow(exercise) {
@@ -209,7 +215,7 @@ function routineRow(exercise) {
 
 // Something was added, edited or removed, here or in another tab.
 function routinesChanged() {
-  if (!routine()) return openRoutine(store.people[0]?.id || '');
+  if (!routine()) return openRoutine(person()?.id || store.people[0]?.id || '');
   player.update(buildSteps(exercises()));
   showRoutine();
   changed();
@@ -289,6 +295,19 @@ function connectControls() {
     library.open(personId, routineId);
   };
 
+  byId('open-programs').onclick = () => {
+    player.pause();
+    changed();
+    stopTalking();
+    programs.open(personId);
+  };
+  byId('remove-routine').onclick = () => {
+    const before = store.copy();
+    const { name } = routine();
+    const problem = store.removeRoutine(personId, routineId);
+    showToast(problem || `${name} removed.`, problem ? null : () => store.restore(before));
+  };
+
   const reset = byId('reset-samples');
   const askToReset = (asked) => {
     reset.dataset.asked = asked ? 'yes' : '';
@@ -319,10 +338,11 @@ function connectControls() {
 // ---- start
 
 async function start() {
-  const [moves, handDrawn, starter] = await Promise.all([
+  const [moves, handDrawn, starter, programGroups] = await Promise.all([
     load('data/moves.json'),
     load('data/drawings.json'),
     load('data/starter.json'),
+    load('data/programs.json'),
   ]);
   loadDrawings(moves, handDrawn);
   store = new Store({ starter, moves, storage, onChange: routinesChanged });
@@ -335,6 +355,8 @@ async function start() {
 
   openEditDialog = setUpEditDialog(store);
   library = setUpLibrary({ store, moves, filters, onFiltersChanged: savePlace });
+  programs = setUpPrograms({ store, moves, groups: programGroups, onOpen: openRoutine });
+  byId('open-programs').disabled = false;
   byId('open-library').textContent = `Add from ${moves.length} exercises`;
   byId('open-library').disabled = false;
 

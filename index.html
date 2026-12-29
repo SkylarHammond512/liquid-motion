@@ -61,10 +61,12 @@
         </span>
       </div>
       <p id="total"></p>
-      <button id="open-library" disabled>Loading the library</button>
+      <button id="open-programs" class="big" disabled>10-minute stretch routines</button>
+      <button id="open-library" class="big quiet" disabled>Loading the library</button>
       <ul id="routine"></ul>
       <footer>
         <p id="note"></p>
+        <button class="pill" id="remove-routine" hidden>Remove this routine</button>
         <p>Your changes are saved in this browser only.</p>
         <button class="pill" id="reset-samples">Go back to the sample routines</button>
       </footer>
@@ -86,7 +88,20 @@
       </form>
     </dialog>
 
-    <dialog id="library" aria-labelledby="library-title">
+    <dialog id="programs" class="full" aria-labelledby="programs-title">
+      <header>
+        <div class="column">
+          <div class="heading">
+            <h2 id="programs-title">What do you want today?</h2>
+            <button id="programs-done">Done</button>
+          </div>
+          <p>Each one takes about 10 minutes. Tap a name to see the stretches.</p>
+        </div>
+      </header>
+      <div class="column" id="programs-list"></div>
+    </dialog>
+
+    <dialog id="library" class="full" aria-labelledby="library-title">
       <header>
         <div class="column">
           <div class="heading">
