@@ -210,6 +210,68 @@ button:disabled {
   font-size: 22px;
 }
 
+/* ---- the week */
+
+#week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  max-width: 420px;
+  padding-top: 12px;
+}
+#week button {
+  min-height: 60px;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--dim);
+}
+#week button:disabled {
+  opacity: 1;
+}
+#week .today {
+  color: var(--ink);
+  font-weight: 700;
+}
+/* Fills from the bottom. js/week.js sets --full. */
+.circle {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin: 4px auto 0;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background: linear-gradient(0deg, var(--work) var(--full, 0%), transparent var(--full, 0%));
+  color: var(--on-stage);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1;
+}
+.today .circle {
+  border-color: var(--ink);
+}
+#week button:disabled .circle {
+  border-style: dotted;
+}
+.dot {
+  display: block;
+  width: 6px;
+  height: 6px;
+  margin: 4px auto 0;
+  border-radius: 50%;
+}
+.strength .dot {
+  background: var(--ink);
+}
+#goal {
+  padding: 0;
+  font-size: 14px;
+  color: var(--dim);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* ---- routine */
 
 .setting {

@@ -20,6 +20,7 @@ I had exercise lists for two people at home, and I wanted one timer that would r
 - **Tells you by sound.** Rising notes mean start, falling notes mean stop, and a voice says "Hold", "Rest" or "Switch sides", so you don't have to watch the screen.
 - **Waits for you, if you want.** With _Wait for me_ on, rests have no timer. Press the button when you're ready and you get five seconds to get into position.
 - **Has 20 ready-made stretch routines.** Each takes about 10 minutes and is picked by what you want: a desk break, winding down, touching your toes, or loosening your hips without getting on the floor.
+- **Shows your week.** Each day has a circle that fills as you finish stretch routines. Set the goal to one, two or three a day, and tap a day to fix it. Strength days get a dot. There's no streak to lose.
 - **Has 200 moves to add.** There are 100 stretches and 100 dumbbell and band exercises. You can search in everyday words, like "back stretch", "butt band" or "neck no floor".
 - **Keeps your place.** Close the page in the middle of a routine and it opens at the same step.
 - **Works for more than one person.** Each person has their own routines and settings.
@@ -64,14 +65,15 @@ It is plain HTML, CSS and JavaScript, with no framework and no build step for th
 | `js/store.js`                   | Saves routines in the browser                                                    |
 | `js/library-dialog.js`          | The screen for finding and adding moves                                          |
 | `js/programs-dialog.js`         | The screen for picking a 10-minute routine                                       |
+| `js/week.js`                    | The day circles and the daily goal                                               |
 | `js/edit-dialog.js`, `toast.js` | The Edit box, and the messages with an Undo button                               |
 | `data/`                         | The 200 moves, the 20 stretch routines, 24 older drawings, and the sample people |
 | `tools/`                        | Makes `data/moves.json` from the move lists and poses                            |
-| `test/`                         | Tests for the timer, the search, the routines and saving                         |
+| `test/`                         | Tests for the timer, the search, the routines, the week and saving               |
 
 ## Known limits
 
-- Routines are saved in one browser on one device. They don't sync between your phone and your computer.
+- Routines and day circles are saved in one browser on one device. They don't sync between your phone and your computer.
 - Adding a person, or building a routine of your own from nothing, means editing `data/starter.json`. There's no button for it yet.
 - Keep the page open with the screen on. Phones can stop the timer and the voice when the screen locks.
 - It needs a browser from 2024 or later.

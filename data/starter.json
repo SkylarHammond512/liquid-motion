@@ -3,6 +3,7 @@
     {
       "id": "alex",
       "name": "Alex",
+      "goal": 2,
       "note": "Sample routines, not medical advice. Stop if something hurts.",
       "routines": [
         {

@@ -10,6 +10,7 @@ import { setUpEditDialog } from './edit-dialog.js';
 import { setUpLibrary } from './library-dialog.js';
 import { setUpPrograms } from './programs-dialog.js';
 import { showToast } from './toast.js';
+import { setUpWeek } from './week.js';
 
 const PLACE_KEY = 'liquid-motion-place-v1'; // where you were, and your settings
 
@@ -28,7 +29,7 @@ try {
 
 // ---- what is on screen
 
-let store, library, programs, openEditDialog;
+let store, library, programs, week, openEditDialog;
 let personId = '';
 let routineId = '';
 let waitForMe = {}; // person id -> true. Each person has their own setting.
@@ -55,6 +56,7 @@ const player = new Player({
     stopTalking();
     sounds.finish();
     speak('All done', 1300);
+    week.finished(exercises());
     changed();
   },
   onChange: changed,
@@ -86,7 +88,7 @@ function phaseText(step) {
   const { exercise, kind, side } = step;
   const set = `${exercise.unit === 'rep' && !exercise.reps ? 'rep' : 'set'} ${step.set} of ${exercise.sets}`;
   const leftFirst = exercise.sides ? ', left side first' : '';
-  if (player.done) return 'Nice work. Press Restart to go again.';
+  if (player.done) return 'Nice work. ' + week.todayText(exercises());
   if (player.isPosing()) return 'Get into position' + (side ? ', ' + side.toLowerCase() : leftFirst);
   if (kind === 'work') return side ? `${side}, ${set}` : capitalize(set);
   if (kind === 'prep') return 'Get ready' + leftFirst;
@@ -158,6 +160,7 @@ function showClock() {
 // ---- the routine under the timer
 
 function showRoutine() {
+  week.show();
   byId('person').replaceChildren(
     ...store.people.map((p) => {
       const option = el('option', '', p.name);
@@ -327,7 +330,9 @@ function connectControls() {
     byId('go').click();
   });
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) keepScreenOn();
+    if (document.hidden) return;
+    keepScreenOn();
+    week.show(); // it may be a new day
   });
   window.addEventListener('storage', () => {
     store.reload();
@@ -355,6 +360,7 @@ async function start() {
 
   openEditDialog = setUpEditDialog(store);
   library = setUpLibrary({ store, moves, filters, onFiltersChanged: savePlace });
+  week = setUpWeek({ store, moves, getPerson: person, onProblem: showToast });
   programs = setUpPrograms({ store, moves, groups: programGroups, onOpen: openRoutine });
   byId('open-programs').disabled = false;
   byId('open-library').textContent = `Add from ${moves.length} exercises`;

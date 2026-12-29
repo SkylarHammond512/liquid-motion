@@ -77,6 +77,10 @@ export class Store {
   get(id) {
     return this.#data.exercises[id];
   }
+  // What was finished on a day like "2026-12-29".
+  day(person, day) {
+    return this.#data.days?.[person + '/' + day] || { stretches: 0, strength: false };
+  }
 
   // The methods below return '' when saved, or a message to show.
   add(move, person, routine) {
@@ -103,14 +107,22 @@ export class Store {
       exercises[exercise.id] = exercise;
     });
     const people = this.people.map((p) => (p.id === person ? { ...p, routines: [...p.routines, routine] } : p));
-    return this.#save({ people, exercises });
+    return this.#save({ ...this.#data, people, exercises });
   }
   removeRoutine(person, routine) {
     const kept = Object.entries(this.#data.exercises).filter(([, e]) => e.person !== person || e.routine !== routine);
     const people = this.people.map((p) =>
       p.id === person ? { ...p, routines: p.routines.filter((r) => r.id !== routine) } : p,
     );
-    return this.#save({ people, exercises: Object.fromEntries(kept) });
+    return this.#save({ ...this.#data, people, exercises: Object.fromEntries(kept) });
+  }
+
+  setDay(person, day, done) {
+    return this.#save({ ...this.#data, days: { ...this.#data.days, [person + '/' + day]: done } });
+  }
+  setGoal(person, goal) {
+    const people = this.people.map((p) => (p.id === person ? { ...p, goal } : p));
+    return this.#save({ ...this.#data, people });
   }
 
   // For Undo: keep what copy() returns, and hand it back to restore().
